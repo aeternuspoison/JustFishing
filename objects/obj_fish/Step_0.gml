@@ -8,37 +8,32 @@ if (!instance_exists(fishing_controller))
 #endregion
 
 
-#region Área de pesca
+#region Pesca pausada
 
-var area_top =
-    fishing_controller.area_y;
+if (!fishing_controller.fishing_started)
+{
+    speed_y = 0;
 
-var area_bottom =
-    fishing_controller.area_y +
-    fishing_controller.area_height;
+    exit;
+}
 
 #endregion
 
 
+#region Movimento
+
+var dt =
+    delta_time / 1000000 * 60;
+
+
 #region Temporizador
 
-move_timer--;
+move_timer -= dt;
 
 if (move_timer <= 0)
 {
-    // Escolhe aleatoriamente
-    // entre subir e descer
-
-    speed_y = choose(-1, 1);
-
-
-    // Pequena variação na velocidade
-
-    move_speed =
-        random_range(0.7, 1.5);
-
-
-    // Tempo aleatório até decidir novamente
+    direction_y =
+        choose(-1, 1);
 
     move_timer =
         irandom_range(
@@ -50,16 +45,45 @@ if (move_timer <= 0)
 #endregion
 
 
+#region Velocidade
+
+switch (difficulty)
+{
+    case 1:
+        speed_y = 0.7;
+        break;
+
+    case 2:
+        speed_y = 1.2;
+        break;
+
+    case 3:
+        speed_y = 1.8;
+        break;
+}
+
+#endregion
+
+
 #region Movimento
 
 y +=
+    direction_y *
     speed_y *
-    move_speed;
+    dt;
 
 #endregion
 
 
 #region Limites
+
+var area_top =
+    fishing_controller.area_y;
+
+var area_bottom =
+    fishing_controller.area_y +
+    fishing_controller.area_height;
+
 
 var half_height =
     sprite_height / 2;
@@ -70,6 +94,8 @@ if (y - half_height < area_top)
     y =
         area_top +
         half_height;
+
+    direction_y = 1;
 }
 
 
@@ -78,6 +104,10 @@ if (y + half_height > area_bottom)
     y =
         area_bottom -
         half_height;
+
+    direction_y = -1;
 }
+
+#endregion
 
 #endregion

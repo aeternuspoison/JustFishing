@@ -1,29 +1,26 @@
-#region Dificuldade
-
-// 1 = Fácil
-// 2 = Médio
-// 3 = Difícil
-
-difficulty = irandom_range(1, 3);
-
-#endregion
-
-
 #region Movimento
 
-speed_y = choose(-1, 1);
+speed_y = 0;
 
-move_speed = 1;
+direction_y = choose(-1, 1);
 
 move_timer = 0;
 
-move_time_min = 15;
+move_time_min = 20;
 move_time_max = 60;
 
 #endregion
 
 
-#region Referência
+#region Dificuldade
+
+difficulty =
+    irandom_range(1, 3);
+
+#endregion
+
+
+#region Estado
 
 fishing_controller = noone;
 

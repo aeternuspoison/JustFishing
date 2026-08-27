@@ -36,11 +36,22 @@ if (fishing_finished)
 
     #region Botão Pescar Novamente
 
+    var button_text =
+        "PESCAR NOVAMENTE";
+
+    var button_padding = 8;
+
+    var button_width =
+        string_width(button_text) +
+        button_padding * 2;
+
+    var button_height = 22;
+
     var button_x =
         (gui_width - button_width) / 2;
 
     var button_y =
-        window_y + 78;
+        window_y + 80;
 
 
     var mouse_over_button =
@@ -63,11 +74,24 @@ if (fishing_finished)
 
     #region Botão Fechar
 
+    var close_text =
+        "FECHAR";
+
+    var close_padding = 8;
+
+    var close_width =
+        string_width(close_text) +
+        close_padding * 2;
+
+    var close_height = 22;
+
     var close_x =
         (gui_width - close_width) / 2;
 
     var close_y =
-        button_y + 25;
+        button_y +
+        button_height +
+        8;
 
 
     var mouse_over_close =
@@ -92,6 +116,23 @@ if (fishing_finished)
 }
 
 #endregion
+
+
+#region Iniciar pesca
+
+if (!fishing_started)
+{
+    if (mouse_check_button_pressed(mb_left))
+    {
+        fishing_started = true;
+    }
+
+    exit;
+}
+
+#endregion
+
+
 #region Delta Time
 
 var dt =
@@ -152,7 +193,11 @@ if (bar_y < area_y)
 
 if (bar_y + bar_height > area_y + area_height)
 {
-    bar_y = area_y + area_height - bar_height;
+    bar_y =
+        area_y +
+        area_height -
+        bar_height;
+
     bar_speed = 0;
 }
 
@@ -186,15 +231,18 @@ if (instance_exists(fish))
 
     if (fish_inside)
     {
-        capture += capture_speed * dt;
+        capture +=
+            capture_speed * dt;
     }
     else
     {
-        capture -= lose_speed * dt;
+        capture -=
+            lose_speed * dt;
     }
 }
 
 #endregion
+
 
 #region Limitar captura
 
@@ -219,9 +267,11 @@ if (capture >= capture_max)
 
     if (instance_exists(fish))
     {
-        caught_sprite = fish.sprite_index;
+        caught_sprite =
+            fish.sprite_index;
 
-        caught_image = fish.image_index;
+        caught_image =
+            fish.image_index;
 
         instance_destroy(fish);
     }
@@ -238,6 +288,7 @@ if (capture <= 0)
 
     fishing_finished = true;
     fish_caught = false;
+
 
     if (instance_exists(fish))
     {

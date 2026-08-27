@@ -9,7 +9,29 @@ var guide_color =
 #endregion
 
 
-#region Fundo da área
+#region Pesca pausada
+
+if (!fishing_started && !fishing_finished)
+{
+    draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
+
+    draw_set_color(c_white);
+
+    draw_text(
+        room_width / 2,
+        room_height / 2,
+        "" //deixando o jogo pausado antes iniciar
+    );
+
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+}
+
+#endregion
+
+
+#region Área de pesca
 
 draw_set_alpha(1);
 
@@ -102,7 +124,9 @@ draw_rectangle(
 
 
 var meter_fill =
-    meter_height * (capture / capture_max);
+    meter_height *
+    (capture / capture_max);
+
 
 draw_set_color(
     difficulty_color

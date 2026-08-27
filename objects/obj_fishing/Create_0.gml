@@ -2,6 +2,7 @@
 
 area_width = 32;
 area_height = 150;
+
 area_x = room_width - 40;
 area_y = (room_height - area_height) / 2;
 
@@ -12,8 +13,12 @@ area_y = (room_height - area_height) / 2;
 
 bar_width = 32;
 bar_height = 32;
+
 bar_x = area_x;
-bar_y = area_y + (area_height - bar_height) / 2;
+
+bar_y =
+    area_y +
+    (area_height - bar_height) / 2;
 
 #endregion
 
@@ -21,8 +26,10 @@ bar_y = area_y + (area_height - bar_height) / 2;
 #region Movimento
 
 bar_speed = 0;
+
 gravity = 0.22;
 lift = 0.35;
+
 max_speed = 4;
 
 #endregion
@@ -32,10 +39,14 @@ max_speed = 4;
 
 capture = 50;
 capture_max = 100;
+
 capture_speed = 0.30;
 lose_speed = 0.80;
+
 difficulty = 2;
-difficulty_color = make_color_rgb(230, 190, 50);
+
+difficulty_color =
+    make_color_rgb(230, 190, 50);
 
 #endregion
 
@@ -44,6 +55,9 @@ difficulty_color = make_color_rgb(230, 190, 50);
 
 fishing_finished = false;
 fish_caught = false;
+
+// Começa pausado
+fishing_started = false;
 
 #endregion
 
@@ -70,13 +84,13 @@ fish.fishing_controller = id;
 #endregion
 
 
-#region dificuldade do peixe
+#region Dificuldade do peixe
 
 if (instance_exists(fish))
 {
     difficulty = fish.difficulty;
 
-    switch (difficulty)
+  switch (difficulty)
     {
         case 1:
             capture_speed = 0.45;
@@ -105,10 +119,12 @@ if (instance_exists(fish))
 
 #endregion
 
+
 #region Botões
 
 button_width = 110;
 button_height = 20;
+
 close_width = 55;
 close_height = 20;
 
